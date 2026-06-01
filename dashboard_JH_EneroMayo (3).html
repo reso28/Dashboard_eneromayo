@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Workshop 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  /* ── Jungheinrich Yellow Net Palette ── */
+  --jh-yellow: #FFB901;   /* Primary: header, nav, buttons */
+  --jh-red:    #E30613;   /* Accent: logo arrow, highlights */
+  --jh-dark:   #1A1A1A;   /* Dark text, logo text */
+  --jh-mid:    #4A4A4A;   /* Secondary text */
+  --jh-gray:   #F0F0F0;   /* Subtle row alternates */
+  --jh-border: #E0E0E0;   /* Borders */
+
+  /* Backgrounds */
+  --bg:#F4F4F5;           /* Page background: light neutral */
+  --surf:#FFFFFF;         /* Cards: white */
+  --surf2:#F8F8F0;        /* Alternating rows: warm white */
+  --bord:#E8E8E8;
+  --bord2:#D0D0D0;
+
+  /* Design roles */
+  --navy:#1A1A1A;         /* Dark text */
+  --accent:#E30613;       /* Red accent */
+  --accent2:#FFB901;      /* Yellow primary */
+
+  /* Semantic data colors (status indicators — unchanged) */
+  --blue:#2563eb;    --blue-l:#dbeafe;   --blue-m:#93c5fd;
+  --green:#16a34a;   --green-l:#dcfce7;  --green-m:#86efac;
+  --amber:#d97706;   --amber-l:#fef3c7;  --amber-m:#fcd34d;
+  --red:#dc2626;     --red-l:#fee2e2;    --red-m:#fca5a5;
+  --purple:#7c3aed;  --purple-l:#ede9fe;
+  --teal:#0d9488;    --teal-l:#ccfbf1;
+
+  --text:#1A1A1A;
+  --muted:#6B7280;
+  --dim:#9CA3AF;
+  --sans:'Plus Jakarta Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --r:10px;--tr:0.22s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:1320px;margin:0 auto;padding:1.25rem 1rem 4rem}
+
+/* HEADER */
+.hdr{padding:.75rem 0 1rem;margin-bottom:.25rem;border-bottom:3px solid var(--jh-red);background:var(--surf);}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.hdr-brand{display:flex;align-items:center;gap:10px}
+.hdr-logo{display:flex;align-items:center;flex-shrink:0}
+.hdr-logo svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdr-ttl{font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--jh-dark);line-height:1.1}
+.hdr-sub{font-size:11px;color:var(--jh-dark);margin-top:2px;opacity:.7}
+.hdr-meta{font-family:var(--mono);font-size:10px;color:var(--jh-dark);text-align:right;line-height:1.8;opacity:.75}
+.hdr-meta b{color:var(--navy)}
+.pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:.55rem}
+.pill{font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:4px;border:1px solid rgba(255,255,255,.5);color:var(--jh-dark);background:rgba(255,255,255,.6)}
+.pill.hi{background:var(--jh-dark);color:var(--jh-yellow);border-color:var(--jh-dark)}
+.pill.vac{background:rgba(255,255,255,.7);color:var(--jh-dark);border-color:rgba(255,255,255,.5)}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin:.9rem 0 .75rem;align-items:center}
+.flbl{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
+.fg{display:flex;gap:4px;flex-wrap:wrap}
+.ftab{font-family:var(--mono);font-size:10px;padding:5px 13px;border-radius:20px;border:1.5px solid var(--bord2);color:var(--muted);cursor:pointer;transition:all var(--tr);background:var(--surf);user-select:none;white-space:nowrap}
+.ftab:hover{border-color:var(--jh-yellow);color:var(--jh-dark)}
+.ftab.on{background:var(--jh-yellow);color:var(--jh-dark);border-color:var(--jh-yellow);font-weight:700;box-shadow:0 2px 8px rgba(255,185,1,.4)}
+.divr{width:1px;height:22px;background:var(--bord2);margin:0 3px;align-self:center}
+
+
+
+/* SECTION */
+.sec{display:flex;align-items:center;gap:.75rem;margin:1.1rem 0 .6rem}
+.sec h2{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--jh-dark);white-space:nowrap}
+.sec::after{content:'';flex:1;height:2px;background:var(--jh-dark);opacity:.15}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:.85rem}
+.kpi{background:var(--surf);border:1px solid var(--bord);border-radius:var(--r);padding:.8rem .85rem .75rem;position:relative;overflow:hidden;transition:box-shadow var(--tr)}
+.kpi:hover{box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.kpi-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0}
+.kpi.b .kpi-accent{background:var(--jh-yellow)}
+.kpi.g .kpi-accent{background:var(--jh-dark)}
+.kpi.a .kpi-accent{background:var(--jh-red)}
+.kpi.r .kpi-accent{background:var(--jh-red)}
+.kpi.p .kpi-accent{background:var(--jh-yellow)}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.kpi-lbl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.kpi-ico{width:25px;height:25px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kpi.b .kpi-ico{background:#FFF8DC;color:var(--jh-dark)}
+.kpi.g .kpi-ico{background:#EAEFF1;color:var(--jh-dark)}
+.kpi.a .kpi-ico{background:#FFF8E1;color:var(--jh-yellow)}
+.kpi.r .kpi-ico{background:#FDECEA;color:var(--jh-red)}
+.kpi.p .kpi-ico{background:#FFF8DC;color:var(--jh-dark)}
+.kpi-val{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--jh-dark)}
+.kpi-foot{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:.3rem}
+.kpi-bar{height:3px;border-radius:2px;background:rgba(0,0,0,.08);margin-top:.55rem;overflow:hidden}
+.kpi-fill{height:100%;border-radius:2px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.kpi.b .kpi-fill{background:var(--jh-yellow)}
+.kpi.g .kpi-fill{background:var(--jh-dark)}
+.kpi.a .kpi-fill{background:var(--jh-red)}
+.kpi.r .kpi-fill{background:var(--jh-red)}
+.kpi.p .kpi-fill{background:var(--jh-yellow)}
+
+/* CARDS */
+.card{background:var(--surf);border:1px solid var(--bord);border-radius:var(--r);padding:.9rem 1rem}
+.card-ttl{font-size:12px;font-weight:700;color:var(--navy)}
+.card-sub{font-family:var(--mono);font-size:9px;color:var(--dim);margin:.12rem 0 .65rem}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-bottom:8px}
+.gfull{margin-bottom:8px}
+
+/* LEGEND */
+.leg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:.55rem}
+.li{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9px;color:var(--muted)}
+.ld{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* TECH CARDS */
+.tec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.tec-card{background:var(--surf);border:1px solid var(--bord);border-radius:var(--r);padding:.8rem;position:relative;overflow:hidden;cursor:pointer;transition:all var(--tr)}
+.tec-card.active-tec{border-color:var(--jh-yellow);box-shadow:0 0 0 3px var(--jh-yellow)}
+.tec-card:hover{border-color:var(--bord2);box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.tec-bar{position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--r) var(--r) 0 0}
+.tec-head{display:flex;align-items:flex-start;justify-content:space-between;margin:.35rem 0 .6rem}
+.tec-name{font-size:11px;font-weight:700;color:var(--navy);padding-top:2px}
+.code-tag{font-family:var(--mono);font-size:8px;font-weight:500;color:var(--jh-dark);background:#FFF8DC;border:1px solid var(--jh-yellow);border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:middle;display:inline-block}
+.tec-badges{display:flex;gap:3px;flex-wrap:wrap;margin-top:2px}
+.tec-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.28rem}
+.tec-lbl{font-family:var(--mono);font-size:8px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.tec-val{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--text)}
+.tec-pbar{height:5px;border-radius:3px;background:var(--bord);overflow:hidden;margin-top:.45rem}
+.tec-pfill{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.tec-pct-lbl{font-family:var(--mono);font-size:9px;font-weight:600;text-align:right;margin-top:.22rem}
+
+/* BADGES */
+.badge{display:inline-block;font-family:var(--mono);font-size:8px;font-weight:500;padding:2px 5px;border-radius:3px}
+.ok{background:var(--green-l);color:#15803d}
+.warn{background:var(--amber-l);color:#b45309}
+.bad{background:var(--red-l);color:#b91c1c}
+.neu{background:var(--surf2);color:var(--muted)}
+.vac-badge{background:var(--jh-yellow);color:var(--jh-dark);font-family:var(--mono);font-size:8px;font-weight:500;padding:2px 5px;border-radius:3px;display:inline-flex;align-items:center;gap:3px}
+.inc-badge{background:#ede9fe;color:#7c3aed;font-family:var(--mono);font-size:8px;font-weight:500;padding:2px 5px;border-radius:3px}
+.na-badge{background:var(--surf2);color:var(--dim);font-family:var(--mono);font-size:8px;padding:2px 5px;border-radius:3px}
+
+/* MBAR */
+.mbar{display:flex;align-items:center;gap:3px;justify-content:flex-end}
+.mtrack{width:36px;height:4px;border-radius:2px;background:var(--bord);overflow:hidden;flex-shrink:0}
+.mfill{height:100%;border-radius:2px}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bord);margin-bottom:8px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:1100px}
+thead th{background:var(--jh-yellow);color:var(--jh-dark);font-family:var(--mono);font-size:8px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;text-align:right;white-space:nowrap}
+thead th:first-child{text-align:left;padding-left:12px;width:160px}
+thead th.gb{background:var(--jh-red);color:#fff}
+thead th.gg{background:#1B5E20;color:#fff}
+thead th.gp{background:var(--jh-dark);color:var(--jh-yellow)}
+thead th.ga{background:#BF360C;color:#fff}
+thead th.gt{background:#004D40;color:#fff}
+tbody tr{border-bottom:1px solid var(--bord);transition:background .1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surf2)}
+tbody tr:hover{background:#F4F4F5}
+tbody tr.tec-hi{background:#eff6ff!important;border-left:3px solid var(--blue)}
+tbody td{padding:7px 10px;text-align:right;font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
+tbody td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:11px;color:var(--navy);padding-left:12px}
+tfoot tr{background:var(--jh-dark)}
+tfoot td{padding:7px 9px;text-align:right;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--jh-yellow)}
+tfoot td:first-child{text-align:left;padding-left:12px;color:#fff}
+
+/* FOOTER */
+.footer{margin-top:1.75rem;padding-top:.9rem;border-top:3px solid var(--jh-yellow);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
+.footer p{font-family:var(--mono);font-size:9px;color:var(--dim);line-height:1.7}
+.fleg{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fli{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9px;color:var(--muted)}
+.fsq{width:10px;height:10px;border-radius:3px}
+
+/* RESPONSIVE */
+@media(max-width:900px){.kpi-row{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr}.tec-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .kpi-row{grid-template-columns:repeat(2,1fr)}.kpi:last-child{grid-column:span 2}
+  .hdr-meta{display:none}.tec-grid{grid-template-columns:1fr 1fr}
+  .hdr-ttl{font-size:16px}.filter-bar{gap:4px}.ftab{font-size:9px;padding:5px 9px}
+
+}
+@media(max-width:400px){.tec-grid{grid-template-columns:1fr}.page{padding:.75rem .75rem 3rem}}
+
+/* ANIMATION */
+.kpi{animation:fu .3s both}
+.kpi:nth-child(1){animation-delay:.04s}.kpi:nth-child(2){animation-delay:.08s}
+.kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.16s}.kpi:nth-child(5){animation-delay:.2s}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <div class="hdr-brand">
+        <div class="hdr-logo"><img src="data:image/png;base64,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" alt="Jungheinrich" style="height:32px;display:block"></div>
+        <div><div class="hdr-ttl">Reporte Feedbacks — Workshop</div><div class="hdr-sub">Indicadores de desempeño · Source PC 9 · 7 técnicos</div></div>
+      </div>
+      <div class="pills">
+        <span class="pill hi">Enero 2026</span><span class="pill hi">Febrero 2026</span><span class="pill hi">Marzo 2026</span><span class="pill hi">Abril 2026</span><span class="pill hi">Mayo 2026</span>
+        <span class="pill">Meta: 160 h/técnico</span>
+        <span class="pill vac">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          = vac./adm.
+        </span>
+      </div>
+    </div>
+    <div class="hdr-meta">Período<br><b>Ene — May 2026</b><br>Cierre: 31/01 · 28/02 · 31/03 · 30/04 · 29/05</div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="flbl">Mes:</span>
+  <div class="fg" id="monFilt">
+    <span class="ftab on" data-mon="all">Todos</span>
+    <span class="ftab" data-mon="0">Enero</span>
+    <span class="ftab" data-mon="1">Febrero</span>
+    <span class="ftab" data-mon="2">Marzo</span>
+    <span class="ftab" data-mon="3">Abril</span>
+    <span class="ftab" data-mon="4">Mayo</span>
+  </div>
+  <div class="divr"></div>
+  <span class="flbl">Técnico:</span>
+  <div class="fg" id="tecFilt">
+    <span class="ftab on" data-tec="all">Todos</span>
+  </div>
+</div>
+
+<!-- KPIs -->
+<div class="sec"><h2>Resumen</h2></div>
+<div class="kpi-row">
+  <div class="kpi b"><div class="kpi-accent"></div>
+    <div class="kpi-top"><span class="kpi-lbl">Horas ejecutadas</span>
+      <div class="kpi-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+    </div>
+    <div class="kpi-val" id="kv-h">—</div>
+    <div class="kpi-foot" id="kv-h-s">—</div>
+    <div class="kpi-bar"><div class="kpi-fill" id="kv-h-b"></div></div>
+  </div>
+  <div class="kpi g"><div class="kpi-accent"></div>
+    <div class="kpi-top"><span class="kpi-lbl">% Cumplimiento</span>
+      <div class="kpi-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+    </div>
+    <div class="kpi-val" id="kv-p">—</div>
+    <div class="kpi-foot" id="kv-p-s">promedio del equipo</div>
+    <div class="kpi-bar"><div class="kpi-fill" id="kv-p-b"></div></div>
+  </div>
+  <div class="kpi a"><div class="kpi-accent"></div>
+    <div class="kpi-top"><span class="kpi-lbl">Horas faltantes</span>
+      <div class="kpi-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    </div>
+    <div class="kpi-val" id="kv-f">—</div>
+    <div class="kpi-foot">160h − ejec. − vac.</div>
+    <div class="kpi-bar"><div class="kpi-fill" id="kv-f-b"></div></div>
+  </div>
+  <div class="kpi p"><div class="kpi-accent"></div>
+    <div class="kpi-top"><span class="kpi-lbl">Vac./Adm. totales</span>
+      <div class="kpi-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+    </div>
+    <div class="kpi-val" id="kv-a">—</div>
+    <div class="kpi-foot" id="kv-a-s">horas no productivas</div>
+    <div class="kpi-bar"><div class="kpi-fill" id="kv-a-b"></div></div>
+  </div>
+  <div class="kpi r"><div class="kpi-accent"></div>
+    <div class="kpi-top"><span class="kpi-lbl">Feedbacks</span>
+      <div class="kpi-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+    </div>
+    <div class="kpi-val" id="kv-d">—</div>
+    <div class="kpi-foot" id="kv-d-s">deliveries</div>
+    <div class="kpi-bar"><div class="kpi-fill" id="kv-d-b"></div></div>
+  </div>
+</div>
+
+<!-- TECH CARDS -->
+<div class="sec"><h2 id="tec-sec-lbl">Detalle por técnico · <span style="font-size:9px;opacity:.6">Clic en una tarjeta para ver el perfil completo</span></h2></div>
+<div class="tec-grid" id="tecCards"></div>
+
+<!-- RANKING -->
+<div class="sec"><h2 id="rank-sec-lbl">Ranking de técnicos</h2></div>
+<div id="rankingWrap" style="margin-bottom:12px"></div>
+
+<!-- MODAL PERFIL -->
+<div id="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;backdrop-filter:blur(3px)" onclick="closeModal()"></div>
+<div id="modal-box" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1000;width:min(640px,94vw);max-height:92vh;overflow-y:auto;overflow-x:hidden;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.25)">
+  <div id="modal-content" style="min-width:0;overflow-x:hidden"></div>
+</div>
+
+<!-- TABLE -->
+<div class="sec"><h2 id="tbl-sec-lbl">Tabla consolidada</h2></div>
+<div class="tbl-wrap">
+  <table><thead id="tbl-head"></thead><tbody id="tbl-body"></tbody><tfoot id="tbl-foot"></tfoot></table>
+</div>
+
+<!-- CHARTS -->
+<div class="sec"><h2>Gráficos</h2></div>
+<div class="g2">
+  <div class="card">
+    <div class="card-ttl">Horas ejecutadas al cierre de mes</div>
+    <div class="card-sub" id="ch1-sub">todos los meses · línea roja = meta 160 h</div>
+    <div class="leg" id="leg1"></div>
+    <div style="position:relative;height:230px"><canvas id="ch1" role="img" aria-label="Horas por técnico"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-ttl">Total horas ejecutadas por mes (Workshop)</div>
+    <div class="card-sub">acumulado del equipo · meta = 1,120 h/mes</div>
+    <div style="position:relative;height:230px"><canvas id="ch2" role="img" aria-label="Total horas por mes"></canvas></div>
+  </div>
+</div>
+<div class="g2">
+  <div class="card">
+    <div class="card-ttl">% Cumplimiento por técnico</div>
+    <div class="card-sub" id="ch3-sub">meses activos · meta 100% · alerta 85%</div>
+    <div style="position:relative;height:200px"><canvas id="ch3" role="img" aria-label="% cumplimiento por técnico"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-ttl">Feedbacks (deliveries) por técnico</div>
+    <div class="card-sub" id="ch4-sub">cantidad de reportes</div>
+    <div class="leg" id="leg4"></div>
+    <div style="position:relative;height:200px"><canvas id="ch4" role="img" aria-label="Deliveries por técnico"></canvas></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>Reporte Feedbacks Workshop · Source PC 9 · Enero–Mayo 2026 · Meta: 160 h/técnico<br>
+  Horas faltantes = 160h − Horas ejecutadas − Vac./Adm. · Indicadores calculados solo sobre meses activos</p>
+  <div class="fleg">
+    <span class="fli"><span class="fsq" style="background:var(--green-l);border:1px solid var(--green-m)"></span>Cumple ≥ 85%</span>
+    <span class="fli"><span class="fsq" style="background:var(--amber-l);border:1px solid var(--amber-m)"></span>Alerta 60–84%</span>
+    <span class="fli"><span class="fsq" style="background:var(--red-l);border:1px solid var(--red-m)"></span>Crítico &lt;60%</span>
+    <span class="fli"><span style="background:var(--teal-l);color:var(--teal);padding:1px 5px;border-radius:3px;font-size:9px;font-family:var(--mono);display:inline-flex;align-items:center;gap:3px"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg> vac.</span> vac./adm.</span>
+    <span class="fli"><span style="background:#ede9fe;color:#7c3aed;padding:1px 5px;border-radius:3px;font-size:9px;font-family:var(--mono)">Inc. Feb</span> ingresó en feb.</span>
+  </div>
+</div>
+
+</div>
+
+<script>
+const META=160;
+const MESES=["Enero","Febrero","Marzo","Abril","Mayo"];
+const TCOLORS=["#2563eb","#16a34a","#d97706","#dc2626","#7c3aed","#0d9488","#db2777"];
+const MCOLORS=["#1d4ed8","#15803d","#b45309","#0369a1","#7c3aed"];
+const MBGS=["#dbeafe","#dcfce7","#fef3c7","#e0f2fe","#ede9fe"];
+
+// start_month: first active month index (0=Ene, 1=Feb)
+// vac: vacation hours per month [Ene, Feb, Mar, Abr]
+const DATA=[
+  {name:"Alexander Balbin",  abbr:"A. Balbin",     code:"8002", start:0, vac:[40,0,0,24,16],
+   months:[{h:132,d:22},{h:128,d:21},{h:176,d:32},{h:129,d:17},{h:144,d:27}]},
+  {name:"Carlos Aguirre",    abbr:"C. Aguirre",    code:"8007", start:0, vac:[0,0,80,28,8],
+   months:[{h:140,d:32},{h:153.5,d:30},{h:84,d:16},{h:98,d:20},{h:152,d:22}]},
+  {name:"Ever Zegarra",      abbr:"E. Zegarra",    code:"8064", start:1, vac:[0,0,0,20,8],
+   months:[{h:0,d:0},{h:124.5,d:26},{h:150.5,d:35},{h:140,d:35},{h:175.5,d:36}]},
+  {name:"Juan Espinoza",     abbr:"J. Espinoza",   code:"8018", start:0, vac:[16,0,0,20,16],
+   months:[{h:125.5,d:30},{h:105.5,d:35},{h:112.5,d:23},{h:133.5,d:22},{h:155,d:35}]},
+  {name:"Julio Pariona",     abbr:"J. Pariona",    code:"8033", start:0, vac:[0,0,0,20,24],
+   months:[{h:130.5,d:34},{h:80,d:17},{h:125.5,d:31},{h:131,d:38},{h:131.5,d:36}]},
+  {name:"Marco de la Cruz",  abbr:"M. de la Cruz", code:"8022", start:0, vac:[96,0,0,20,32],
+   months:[{h:73,d:11},{h:131.5,d:31},{h:165.5,d:43},{h:147.5,d:39},{h:134.5,d:25}]},
+  {name:"Segundo Torres",    abbr:"S. Torres",     code:"8065", start:1, end:3, vac:[0,0,0,20,0],
+   months:[{h:0,d:0},{h:57,d:11},{h:154,d:23},{h:138.5,d:39},{h:0,d:0}]},
+];
+
+const TEAM=[
+  {label:"Enero",   horas:601.0,  del:129},
+  {label:"Febrero", horas:780.0,  del:171},
+  {label:"Marzo",   horas:968.0,  del:203},
+  {label:"Abril",   horas:917.5,  del:210},
+  {label:"Mayo",    horas:892.5,  del:181},
+];
+
+let activeMon='all', activeTec='all';
+
+// ── helpers ─────────────────────────────────────────────────────────────
+function short(n){
+  const t=DATA.find(d=>d.name===n);
+  return t?t.abbr:n;
+}
+function sc(pct){return pct>=85?'#16a34a':pct>=60?'#d97706':'#dc2626'}
+function sb(pct){return pct>=85?'#dcfce7':pct>=60?'#fef3c7':'#fee2e2'}
+function bxClass(pct){return pct>=85?'ok':pct>=60?'warn':'bad'}
+function bxLabel(pct){return pct>=85?'Cumple':pct>=60?'Alerta':'Crítico'}
+function bx(pct){return`<span class="badge ${bxClass(pct)}">${bxLabel(pct)}</span>`}
+function faltBx(v){
+  if(v<=0) return`<span class="badge ok">${v.toFixed(1)}</span>`;
+  if(v<40) return`<span class="badge warn">+${v.toFixed(1)}</span>`;
+  return`<span class="badge bad">+${v.toFixed(1)}</span>`;
+}
+function mbar(pct,color){
+  const w=Math.min(100,Math.max(0,pct));
+  return`<div class="mbar"><span style="font-family:var(--mono);font-size:9px;color:var(--muted);min-width:26px;text-align:right">${pct.toFixed(0)}%</span><div class="mtrack"><div class="mfill" style="width:${w}%;background:${color}"></div></div></div>`;
+}
+function hasVac(t, mi){return t.vac[mi]>0}
+function vacIcon(){return`<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>`}
+
+// Active month indices for a tech (respects start month)
+function techActiveIdxs(t){
+  const sel = activeMon==='all'
+    ? Array.from({length:MESES.length},(_,i)=>i)
+    : [parseInt(activeMon)];
+  return sel.filter(i=>i>=t.start && (t.end===undefined || i<=t.end));
+}
+
+// Aggregate a tech's data for active+selected months
+function aggTec(t){
+  const idxs=techActiveIdxs(t);
+  if(idxs.length===0) return null;
+  let h=0,d=0,v=0;
+  idxs.forEach(i=>{h+=t.months[i].h;d+=t.months[i].d;v+=t.vac[i]});
+  const falt=idxs.length*META - h - v;
+  // pct = adjPct: (horas ejecutadas + vac./adm.) / META — drives display AND semáforo
+  const avgAdjPct=idxs.map(i=>(t.months[i].h+t.vac[i])/META*100).reduce((a,b)=>a+b,0)/idxs.length;
+  return{h:Math.round(h*10)/10,d,v,falt:Math.round(falt*10)/10,
+         pct:Math.round(avgAdjPct*10)/10,adjPct:Math.round(avgAdjPct*10)/10,n:idxs.length};
+}
+
+function getActiveTecs(){return activeTec==='all'?DATA:DATA.filter(t=>t.name===activeTec)}
+
+// ── Tech filter tabs ───────────────────────────────────────────────────
+(function(){
+  const c=document.getElementById('tecFilt');
+  DATA.forEach(t=>{
+    const sp=document.createElement('span');
+    sp.className='ftab';sp.dataset.tec=t.name;
+    sp.textContent=t.code+' · '+t.abbr;
+    if(t.start>0) sp.textContent+=' ✦';
+    c.appendChild(sp);
+  });
+})();
+
+// ── Events ─────────────────────────────────────────────────────────────
+document.getElementById('monFilt').addEventListener('click',e=>{
+  if(!e.target.dataset.mon) return;
+  document.querySelectorAll('#monFilt .ftab').forEach(t=>t.classList.remove('on'));
+  e.target.classList.add('on'); activeMon=e.target.dataset.mon; render();
+});
+document.getElementById('tecFilt').addEventListener('click',e=>{
+  if(!e.target.dataset.tec) return;
+  document.querySelectorAll('#tecFilt .ftab').forEach(t=>t.classList.remove('on'));
+  e.target.classList.add('on'); activeTec=e.target.dataset.tec; render();
+});
+
+// ── Charts ─────────────────────────────────────────────────────────────
+let ch1,ch2,ch3,ch4;
+
+function initCh2(){
+  // Linear regression for trend line — dynamic based on number of months
+  const ys=TEAM.map(t=>t.horas);
+  const n=ys.length;
+  const xs=Array.from({length:n},(_,i)=>i);
+  const mx=xs.reduce((a,b)=>a+b,0)/n;
+  const my=ys.reduce((a,b)=>a+b,0)/n;
+  const slope=xs.reduce((acc,x,i)=>acc+(x-mx)*(ys[i]-my),0)/xs.reduce((acc,x)=>acc+(x-mx)**2,0);
+  const intercept=my-slope*mx;
+  const trend=xs.map(x=>Math.round((slope*x+intercept)*10)/10);
+
+  ch2=new Chart(document.getElementById('ch2'),{
+    type:'bar',
+    data:{labels:TEAM.map(t=>t.label),datasets:[
+      {label:'Horas equipo',data:TEAM.map(t=>t.horas),backgroundColor:MBGS,borderColor:MCOLORS,borderWidth:2,borderRadius:6},
+      {type:'line',label:'Meta (1,120h)',data:[1120,1120,1120,1120],borderColor:'#dc2626',borderWidth:2,borderDash:[5,4],pointRadius:0,fill:false,tension:0},
+      {type:'line',label:'Tendencia',data:trend,borderColor:'#7c3aed',borderWidth:2.5,borderDash:[0],pointRadius:5,pointBackgroundColor:'#7c3aed',pointBorderColor:'#fff',pointBorderWidth:2,fill:false,tension:0,order:-1}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{display:true,position:'bottom',labels:{font:{size:9},boxWidth:10,padding:12,color:'#6b6560',
+          filter:item=>item.text!=='Horas equipo'}},
+        tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y.toLocaleString()} h`}}
+      },
+      scales:{x:{grid:{display:false},ticks:{font:{size:10},color:'#6b6560'}},
+              y:{min:0,max:1300,grid:{color:'#f0ede8'},ticks:{font:{size:9},color:'#6b6560',callback:v=>v.toLocaleString()+' h'}}}}
+  });
+}
+
+function updateCh1(){
+  const tecs=getActiveTecs();
+  const labels=tecs.map(t=>short(t.name));
+  let datasets;
+  const isAll=activeMon==='all';
+
+  if(isAll){
+    datasets=MESES.map((m,i)=>({
+      label:m,
+      data:tecs.map(t=>i>=t.start?t.months[i].h:null),
+      backgroundColor:MBGS[i],borderColor:MCOLORS[i],borderWidth:2,borderRadius:4,borderSkipped:false
+    }));
+    datasets.push({type:'line',label:'Meta 160h',data:Array(tecs.length).fill(META),
+      borderColor:'#dc2626',borderWidth:2,borderDash:[5,4],pointRadius:0,fill:false,tension:0,order:0});
+    document.getElementById('leg1').innerHTML=
+      MESES.map((m,i)=>`<span class="li"><span class="ld" style="background:${MCOLORS[i]}"></span>${m}</span>`).join('')+
+      `<span class="li"><span class="ld" style="background:#dc2626;height:3px"></span>Meta 160h</span>`;
+  } else {
+    const mi=parseInt(activeMon);
+    datasets=[{
+      label:MESES[mi],
+      data:tecs.map(t=>mi>=t.start?t.months[mi].h:null),
+      backgroundColor:tecs.map(t=>mi>=t.start?sb((t.months[mi].h+t.vac[mi])/META*100):'#f0ede8'),
+      borderColor:tecs.map(t=>mi>=t.start?sc((t.months[mi].h+t.vac[mi])/META*100):'#c8c4be'),
+      borderWidth:2,borderRadius:4,borderSkipped:false
+    },{type:'line',label:'Meta 160h',data:Array(tecs.length).fill(META),
+      borderColor:'#dc2626',borderWidth:2,borderDash:[5,4],pointRadius:0,fill:false,tension:0,order:0}];
+    document.getElementById('leg1').innerHTML=
+      `<span class="li"><span class="ld" style="background:#dcfce7;border:1px solid #86efac"></span>≥85% Cumple</span>`+
+      `<span class="li"><span class="ld" style="background:#fef3c7;border:1px solid #fcd34d"></span>60-84% Alerta</span>`+
+      `<span class="li"><span class="ld" style="background:#fee2e2;border:1px solid #fca5a5"></span>&lt;60% Crítico</span>`;
+  }
+  document.getElementById('ch1-sub').textContent=(isAll?'todos los meses':MESES[parseInt(activeMon)])+
+    ' · '+(activeTec==='all'?'7 técnicos':short(activeTec))+'';
+
+  if(!ch1){
+    ch1=new Chart(document.getElementById('ch1'),{
+      type:'bar',data:{labels,datasets},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+          label:c=>c.parsed.y===null?'No activo ese mes':`${c.dataset.label}: ${c.parsed.y} h`}}},
+        scales:{x:{grid:{display:false},ticks:{font:{size:9},color:'#6b6560',maxRotation:35}},
+                y:{min:0,max:210,grid:{color:'#f0ede8'},ticks:{font:{size:9},color:'#6b6560',callback:v=>v+' h'}}}}
+    });
+  } else {ch1.data.labels=labels;ch1.data.datasets=datasets;ch1.update('none');}
+}
+
+function updateCh3(){
+  const tecs=getActiveTecs();
+  const isAll=activeMon==='all';
+  let labels,datasets;
+
+  if(isAll){
+    labels=MESES;
+    datasets=tecs.map((t,li)=>({
+      label:short(t.name),
+      data:MESES.map((m,i)=>i>=t.start?Math.round(t.months[i].h/META*1000)/10:null),
+      borderColor:TCOLORS[DATA.indexOf(t)],backgroundColor:'transparent',
+      borderWidth:2,pointRadius:4,pointBackgroundColor:TCOLORS[DATA.indexOf(t)],
+      tension:.3,spanGaps:false
+    }));
+    datasets.push({label:'Meta 100%',data:[100,100,100,100],borderColor:'#dc2626',borderWidth:1.5,borderDash:[5,3],pointRadius:0,fill:false,tension:0});
+    datasets.push({label:'Alerta 85%',data:[85,85,85,85],borderColor:'#d97706',borderWidth:1,borderDash:[3,3],pointRadius:0,fill:false,tension:0});
+    document.getElementById('ch3-sub').textContent='meses activos · meta 100% · alerta 85%';
+  } else {
+    const mi=parseInt(activeMon);
+    labels=tecs.map(t=>short(t.name));
+    datasets=[{
+      type:'bar',label:'% Cumplimiento',
+      data:tecs.map(t=>mi>=t.start?Math.round(t.months[mi].h/META*1000)/10:null),
+      backgroundColor:tecs.map(t=>mi>=t.start?sb((t.months[mi].h+t.vac[mi])/META*100):'#f0ede8'),
+      borderColor:tecs.map(t=>mi>=t.start?sc((t.months[mi].h+t.vac[mi])/META*100):'#c8c4be'),
+      borderWidth:2,borderRadius:4,borderSkipped:false
+    },{type:'line',label:'Meta 100%',data:Array(tecs.length).fill(100),borderColor:'#dc2626',borderWidth:1.5,borderDash:[5,3],pointRadius:0,fill:false,tension:0},
+    {type:'line',label:'Alerta 85%',data:Array(tecs.length).fill(85),borderColor:'#d97706',borderWidth:1,borderDash:[3,3],pointRadius:0,fill:false,tension:0}];
+    document.getElementById('ch3-sub').textContent=MESES[mi]+' · vs meta 100%';
+  }
+
+  if(!ch3){
+    ch3=new Chart(document.getElementById('ch3'),{type:'line',data:{labels,datasets},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:isAll,position:'bottom',labels:{font:{size:8},boxWidth:8,padding:8,color:'#6b6560'}},
+                 tooltip:{callbacks:{label:c=>c.parsed.y===null?'No activo ese mes':`${c.dataset.label}: ${c.parsed.y}%`}}},
+        scales:{x:{grid:{display:false},ticks:{font:{size:9},color:'#6b6560',maxRotation:35}},
+                y:{min:0,max:125,grid:{color:'#f0ede8'},ticks:{font:{size:9},color:'#6b6560',callback:v=>v+'%'}}}}
+    });
+  } else {ch3.data.labels=labels;ch3.data.datasets=datasets;ch3.options.plugins.legend.display=isAll;ch3.update('none');}
+}
+
+function updateCh4(){
+  const tecs=getActiveTecs();
+  const isAll=activeMon==='all';
+  const labels=tecs.map(t=>short(t.name));
+  let datasets;
+
+  if(isAll){
+    datasets=MESES.map((m,i)=>({
+      label:m,data:tecs.map(t=>i>=t.start?t.months[i].d:null),
+      backgroundColor:MBGS[i],borderColor:MCOLORS[i],borderWidth:2,borderRadius:4
+    }));
+    document.getElementById('leg4').innerHTML=MESES.map((m,i)=>`<span class="li"><span class="ld" style="background:${MCOLORS[i]}"></span>${m}</span>`).join('');
+    document.getElementById('ch4-sub').textContent='todos los meses activos';
+  } else {
+    const mi=parseInt(activeMon);
+    datasets=[{label:MESES[mi],data:tecs.map(t=>mi>=t.start?t.months[mi].d:null),
+      backgroundColor:MBGS[mi],borderColor:MCOLORS[mi],borderWidth:2,borderRadius:4}];
+    document.getElementById('leg4').innerHTML=`<span class="li"><span class="ld" style="background:${MCOLORS[mi]}"></span>${MESES[mi]}</span>`;
+    document.getElementById('ch4-sub').textContent=MESES[mi];
+  }
+
+  if(!ch4){
+    ch4=new Chart(document.getElementById('ch4'),{type:'bar',data:{labels,datasets},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x===null?'No activo ese mes':`${c.dataset.label}: ${c.parsed.x} reportes`}}},
+        scales:{x:{grid:{color:'#f0ede8'},ticks:{font:{size:9},color:'#6b6560'}},
+                y:{grid:{display:false},ticks:{font:{size:9},color:'#6b6560'}}}}
+    });
+  } else {ch4.data.labels=labels;ch4.data.datasets=datasets;ch4.update('none');}
+}
+
+function updateCh2Highlight(){
+  if(!ch2) return;
+  const opaq=TEAM.map((_,i)=>activeMon==='all'||parseInt(activeMon)===i);
+  ch2.data.datasets[0].backgroundColor=MBGS.map((c,i)=>opaq[i]?c:c+'55');
+  ch2.data.datasets[0].borderColor=MCOLORS.map((c,i)=>opaq[i]?c:c+'55');
+  ch2.update('none');
+}
+
+// ── KPIs ───────────────────────────────────────────────────────────────
+function renderKPIs(){
+  const tecs=getActiveTecs();
+  let totH=0,totD=0,totV=0,allPct=[],totFalt=0,totMes=0;
+  tecs.forEach(t=>{
+    const idxs=techActiveIdxs(t);
+    if(idxs.length===0) return;
+    let th=0,td=0,tv=0;
+    idxs.forEach(i=>{th+=t.months[i].h;td+=t.months[i].d;tv+=t.vac[i];});
+    totH+=th; totD+=td; totV+=tv;
+    const pct=(th+tv)/(idxs.length*META)*100;
+    allPct.push(pct);
+    // Sum of shortfalls per month (max 0 so over-performance doesn't cancel)
+    idxs.forEach(i=>{ totFalt+=Math.max(0, META-t.months[i].h-t.vac[i]); });
+    totMes+=idxs.length;
+  });
+  const avgPct=allPct.length?allPct.reduce((a,b)=>a+b,0)/allPct.length:0;
+  const n=tecs.length;
+  const activeCount=tecs.filter(t=>techActiveIdxs(t).length>0).length;
+  const monLabel=activeMon==='all'?`${[...new Set(tecs.flatMap(t=>techActiveIdxs(t)))].length>4?'5':length>3?'4':'3'} meses`:MESES[parseInt(activeMon)];
+
+  document.getElementById('kv-h').textContent=totH.toFixed(0)+' h';
+  document.getElementById('kv-h-s').textContent=`${monLabel} · ${activeCount} técnico${activeCount>1?'s':''}`;
+  document.getElementById('kv-h-b').style.width=Math.min(100,totH/(META*totMes)*100)+'%';
+
+  document.getElementById('kv-p').textContent=avgPct.toFixed(0)+'%';
+  document.getElementById('kv-p-s').textContent='(ejec. + vac.) / meta';
+  document.getElementById('kv-p-b').style.width=Math.min(100,avgPct)+'%';
+
+  document.getElementById('kv-f').textContent=(totFalt>0?'+':'')+totFalt.toFixed(0)+' h';
+  document.getElementById('kv-f-b').style.width=Math.min(100,totFalt/(META*totMes)*100)+'%';
+
+  // KPI 4: Total vac./adm. (replaced prom h/téc)
+  document.getElementById('kv-a').textContent=totV.toFixed(0)+' h';
+  document.getElementById('kv-a-s').textContent=`vac./adm. ${monLabel}`;
+  document.getElementById('kv-a-b').style.width=Math.min(100,totV/(META*totMes)*100)+'%';
+
+  document.getElementById('kv-d').textContent=totD;
+  document.getElementById('kv-d-s').textContent=`deliveries · ${monLabel}`;
+  document.getElementById('kv-d-b').style.width=Math.min(100,totD/(50*n)*100)+'%';
+}
+
+// ── Tech cards ─────────────────────────────────────────────────────────
+
+// ── MODAL PERFIL TÉCNICO ──────────────────────────────────────────────────
+function openModal(name){
+  const t=DATA.find(d=>d.name===name); if(!t) return;
+  const ti=DATA.indexOf(t);
+  const color=TCOLORS[ti];
+
+  // Only show months matching current filter
+  const selectedIdxs = activeMon==='all' ? techActiveIdxs(t) : [parseInt(activeMon)].filter(i=>i>=t.start);
+  const periodLabel  = activeMon==='all' ? 'Enero – Abril' : MESES[parseInt(activeMon)];
+
+  if(!selectedIdxs.length){
+    // Not active in selected month
+    document.getElementById('modal-content').innerHTML=`
+      <div style="background:${color};padding:1.25rem 1.5rem;border-radius:14px 14px 0 0;position:relative">
+        <button onclick="closeModal()" style="position:absolute;top:12px;right:14px;background:rgba(255,255,255,.2);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">✕</button>
+        <div style="font-size:20px;font-weight:800;color:#fff">${t.name}</div>
+      </div>
+      <div style="padding:2rem;text-align:center;color:#9CA3AF;font-family:'IBM Plex Mono',monospace;font-size:12px;background:#fff;border-radius:0 0 14px 14px">
+        No activo en ${MESES[parseInt(activeMon)]}
+      </div>`;
+    document.getElementById('modal-overlay').style.display='block';
+    document.getElementById('modal-box').style.display='block';
+    document.body.style.overflow='hidden';
+    return;
+  }
+
+  // Build data rows for selected months only
+  const monthRows=selectedIdxs.map(i=>{
+    const h=t.months[i].h; const d=t.months[i].d; const v=t.vac[i];
+    const adj=Math.round((h+v)/META*1000)/10;
+    const falt=Math.max(0,Math.round((META-h-v)*10)/10);
+    return{mes:MESES[i],h,d,v,adj,falt};
+  });
+
+  const totH=monthRows.reduce((s,r)=>s+r.h,0);
+  const totD=monthRows.reduce((s,r)=>s+r.d,0);
+  const totV=monthRows.reduce((s,r)=>s+r.v,0);
+  const avgAdj=monthRows.reduce((s,r)=>s+r.adj,0)/monthRows.length;
+  const totF=monthRows.reduce((s,r)=>s+r.falt,0);
+  const maxH=Math.max(...monthRows.map(r=>r.h+r.v),META);
+
+  const isSingleMonth = selectedIdxs.length === 1;
+
+  document.getElementById('modal-content').innerHTML=`
+    <!-- Modal header -->
+    <div style="background:${color};padding:1.25rem 1.5rem;border-radius:14px 14px 0 0;position:relative">
+      <button onclick="closeModal()" style="position:absolute;top:12px;right:14px;background:rgba(255,255,255,.2);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">✕</button>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Perfil técnico · ${periodLabel}</div>
+      <div style="font-size:20px;font-weight:800;color:#fff;letter-spacing:-.02em">${t.name}</div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <span style="background:rgba(255,255,255,.2);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:3px 8px;border-radius:4px">Código: ${t.code}</span>
+        <span style="background:rgba(255,255,255,.2);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:3px 8px;border-radius:4px">Meta: ${META} h${isSingleMonth?'':'/mes'}</span>
+        ${t.start>0?`<span style="background:rgba(255,255,255,.2);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:3px 8px;border-radius:4px">Inc. Febrero</span>`:''}
+        ${totV>0?`<span style="background:#FFB901;color:#1A1A1A;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:3px 8px;border-radius:4px">🧳 ${totV}h vac./adm.</span>`:''}
+      </div>
+    </div>
+
+    <!-- KPIs resumen -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#f0f0f0">
+      ${[
+        ['Horas ejecutadas', totH.toFixed(1)+' h', '#1A1A1A'],
+        ['% Cumplimiento',   avgAdj.toFixed(1)+'%', sc(avgAdj)],
+        ['H. faltantes',    totF.toFixed(1)+' h',  totF>0?'#dc2626':'#16a34a'],
+        ['Feedbacks',       totD+'',                '#BF360C']
+      ].map(([lbl,val,clr])=>`
+        <div style="background:#fff;padding:.85rem 1rem;text-align:center">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.07em;color:#9CA3AF;margin-bottom:4px">${lbl}</div>
+          <div style="font-size:20px;font-weight:800;color:${clr};letter-spacing:-.02em">${val}</div>
+        </div>`).join('')}
+    </div>
+
+    ${!isSingleMonth ? `
+    <!-- Mini bar chart (solo si hay más de 1 mes) -->
+    <div style="padding:1rem 1.5rem .5rem;background:#fff">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#9CA3AF;margin-bottom:10px">Evolución de horas — ejecutadas vs vac./adm.</div>
+      <div style="display:flex;align-items:flex-end;gap:10px;height:80px">
+        ${monthRows.map(r=>{
+          const hH=Math.round(r.h/maxH*76); const vH=Math.round(r.v/maxH*76);
+          return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+            <div style="width:100%;display:flex;flex-direction:column;justify-content:flex-end;height:76px;gap:1px">
+              ${r.v>0?`<div style="background:#FFB901;border-radius:2px 2px 0 0;height:${vH}px" title="${r.v}h vac."></div>`:''}
+              <div style="background:${sc(r.adj)};border-radius:${r.v>0?'0':'2px 2px 0 0'};height:${Math.max(2,hH)}px" title="${r.h}h ejec."></div>
+            </div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;color:#9CA3AF">${r.mes.substring(0,3)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div style="display:flex;gap:12px;margin-top:6px">
+        <span style="display:flex;align-items:center;gap:4px;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#6B7280"><span style="width:10px;height:6px;border-radius:1px;background:#FFB901;display:inline-block"></span>Vac./Adm.</span>
+        <span style="display:flex;align-items:center;gap:4px;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#6B7280"><span style="width:10px;height:6px;border-radius:1px;background:${color};display:inline-block"></span>Ejecutadas</span>
+      </div>
+    </div>` : ''}
+
+    <!-- Detalle -->
+    <div style="padding:.75rem 1.5rem 1.5rem;background:#fff;border-radius:0 0 14px 14px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#9CA3AF;margin-bottom:10px">
+        ${isSingleMonth ? `Detalle — ${monthRows[0].mes}` : 'Detalle mensual'}
+      </div>
+      ${isSingleMonth ? `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${[
+          ['Horas ejecutadas', monthRows[0].h.toFixed(1)+' h', sc(monthRows[0].adj), sb(monthRows[0].adj)],
+          ['Vac./Adm.', monthRows[0].v>0?'🧳 '+monthRows[0].v+' h':'—','#8B6200','#FFF8E1'],
+          ['H. Faltantes',(monthRows[0].falt>0?'+':'')+monthRows[0].falt.toFixed(1)+' h',monthRows[0].falt>0?'#dc2626':'#16a34a',monthRows[0].falt>0?'#fee2e2':'#dcfce7'],
+          ['% Cumplimiento', monthRows[0].adj.toFixed(1)+'%', sc(monthRows[0].adj), sb(monthRows[0].adj)],
+          ['Estado', monthRows[0].adj>=85?'Cumple':monthRows[0].adj>=60?'Alerta':'Crítico', sc(monthRows[0].adj), sb(monthRows[0].adj)],
+          ['Feedbacks', monthRows[0].d+' reportes','#BF360C','#FEF0EC'],
+        ].map(([lbl,val,clr,bg])=>`
+          <div style="background:${bg};border-radius:8px;padding:.65rem .85rem">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.06em;color:#9CA3AF;margin-bottom:3px">${lbl}</div>
+            <div style="font-size:16px;font-weight:700;color:${clr}">${val}</div>
+          </div>`).join('')}
+      </div>` : `
+      <table style="width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed">
+        <thead><tr style="background:#FFB901">
+          <th style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;text-transform:uppercase;color:#1A1A1A;padding:7px 8px;text-align:left;width:18%">Mes</th>
+          <th style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;text-transform:uppercase;color:#1A1A1A;padding:7px 8px;text-align:right;width:20%">Ejec.</th>
+          <th style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;text-transform:uppercase;color:#1A1A1A;padding:7px 8px;text-align:right;width:18%">Vac.</th>
+          <th style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;text-transform:uppercase;color:#1A1A1A;padding:7px 8px;text-align:right;width:17%">Falt.</th>
+          <th style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;text-transform:uppercase;color:#1A1A1A;padding:7px 8px;text-align:right;width:14%">%</th>
+          <th style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;text-transform:uppercase;color:#1A1A1A;padding:7px 8px;text-align:right;width:13%">Del.</th>
+        </tr></thead>
+        <tbody>
+          ${monthRows.map((r,i)=>`
+            <tr style="background:${i%2?'#FFFBF0':'#fff'};border-bottom:1px solid #f0f0f0">
+              <td style="font-weight:700;color:#1A1A1A;padding:7px 8px">${r.mes}</td>
+              <td style="text-align:right;font-family:'IBM Plex Mono',monospace;padding:7px 8px;color:${sc(r.adj)};background:${sb(r.adj)};font-weight:600">${r.h.toFixed(1)}</td>
+              <td style="text-align:right;font-family:'IBM Plex Mono',monospace;padding:7px 8px;color:#8B6200">${r.v>0?r.v+' h':'—'}</td>
+              <td style="text-align:right;font-family:'IBM Plex Mono',monospace;padding:7px 8px;color:${r.falt>0?'#dc2626':'#16a34a'};font-weight:600">${r.falt>0?'+':''}${r.falt.toFixed(1)}</td>
+              <td style="text-align:right;font-family:'IBM Plex Mono',monospace;padding:7px 8px;font-weight:700;color:${sc(r.adj)}">${r.adj.toFixed(1)}%</td>
+              <td style="text-align:right;font-family:'IBM Plex Mono',monospace;padding:7px 8px;color:#BF360C;font-weight:600">${r.d}</td>
+            </tr>`).join('')}
+        </tbody>
+        <tfoot><tr style="background:#1A1A1A">
+          <td style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#FFB901;padding:7px 8px">Total</td>
+          <td style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#FFB901;padding:7px 8px">${totH.toFixed(1)}</td>
+          <td style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#FFB901;padding:7px 8px">${totV>0?totV+' h':'—'}</td>
+          <td style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#FFB901;padding:7px 8px">${totF.toFixed(1)}</td>
+          <td style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#FFB901;padding:7px 8px">${avgAdj.toFixed(1)}%</td>
+          <td style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#FFB901;padding:7px 8px">${totD}</td>
+        </tr></tfoot>
+      </table>`}
+    </div>
+  `;
+
+  document.getElementById('modal-overlay').style.display='block';
+  document.getElementById('modal-box').style.display='block';
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modal-overlay').style.display='none';
+  document.getElementById('modal-box').style.display='none';
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+// ── RANKING ───────────────────────────────────────────────────────────────
+function renderRanking(){
+  const tecs=getActiveTecs();
+  const isAll=activeMon==='all';
+  const mesLbl=isAll?'Enero – Abril':MESES[parseInt(activeMon)];
+  document.getElementById('rank-sec-lbl').textContent=`Ranking de técnicos · ${mesLbl}`;
+
+  const ranked=[...tecs]
+    .map(t=>{ const idxs=techActiveIdxs(t); if(!idxs.length) return null; const a=aggTec(t); return{t,a,ti:DATA.indexOf(t)}; })
+    .filter(Boolean)
+    .sort((a,b)=>b.a.adjPct-a.a.adjPct);
+
+  const medalLabels=['🥇','🥈','🥉'];
+  const wrap=document.getElementById('rankingWrap');
+  wrap.innerHTML=`<div style="display:flex;flex-direction:column;gap:7px">
+    ${ranked.map(({t,a,ti},pos)=>{
+      const pct=Math.min(100,a.adjPct);
+      const color=TCOLORS[ti];
+      const medal=pos<3
+        ?`<span style="font-size:16px;line-height:1;flex-shrink:0">${medalLabels[pos]}</span>`
+        :`<span style="font-family:var(--mono);font-size:11px;font-weight:700;color:#9CA3AF;width:20px;text-align:center;flex-shrink:0">#${pos+1}</span>`;
+      const statColor=sc(a.adjPct); const statBg=sb(a.adjPct);
+      return`<div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--bord);border-radius:8px;padding:10px 14px;cursor:pointer;transition:box-shadow .15s"
+              onclick="openModal('${t.name}')"
+              onmouseenter="this.style.boxShadow='0 3px 12px rgba(0,0,0,.1)'"
+              onmouseleave="this.style.boxShadow='none'">
+        ${medal}
+        <div style="width:4px;height:36px;border-radius:2px;background:${color};flex-shrink:0"></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            ${t.name} <span style="font-family:var(--mono);font-size:9px;color:var(--muted);background:var(--surf2);border:1px solid var(--bord);border-radius:3px;padding:1px 4px">${t.code}</span>
+          </div>
+          <div style="margin-top:5px;height:6px;border-radius:3px;background:var(--bord);overflow:hidden">
+            <div style="height:100%;width:${pct}%;background:${statColor};border-radius:3px;transition:width .6s ease"></div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-family:var(--mono);font-size:15px;font-weight:700;color:${statColor}">${a.adjPct.toFixed(1)}%</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:1px">${a.h.toFixed(0)}h ejec · ${a.d} del.</div>
+        </div>
+        <div style="background:${statBg};color:${statColor};font-family:var(--mono);font-size:9px;font-weight:600;padding:3px 8px;border-radius:4px;flex-shrink:0">
+          ${a.adjPct>=85?'Cumple':a.adjPct>=60?'Alerta':'Crítico'}
+        </div>
+        <div style="font-family:var(--mono);font-size:10px;color:#9CA3AF;flex-shrink:0">›</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function renderTecCards(){
+  const tecs=getActiveTecs();
+  const isAll=activeMon==='all';
+  const mesLbl=isAll?'Enero – Abril':MESES[parseInt(activeMon)];
+  document.getElementById('tec-sec-lbl').textContent=`Detalle por técnico · ${mesLbl}`;
+
+  document.getElementById('tecCards').innerHTML=tecs.map(t=>{
+    const ti=DATA.indexOf(t);
+    const idxs=techActiveIdxs(t);
+    const isNA=idxs.length===0;
+    const color=TCOLORS[ti];
+
+    // Vacation indicator for selected months
+    const vacMons=isAll?
+      MESES.filter((_,i)=>i>=t.start&&t.vac[i]>0).map(m=>`${m}: ${t.vac[MESES.indexOf(m)]}h`):
+      (parseInt(activeMon)>=t.start&&t.vac[parseInt(activeMon)]>0?[`${MESES[parseInt(activeMon)]}: ${t.vac[parseInt(activeMon)]}h`]:[]);
+
+    let cardContent='';
+    if(isNA){
+      cardContent=`<div style="font-family:var(--mono);font-size:10px;color:var(--dim);padding:.5rem 0">No activo en ${MESES[parseInt(activeMon)]}</div>`;
+    } else {
+      const a=aggTec(t);
+      cardContent=`
+        <div class="tec-row"><span class="tec-lbl">Horas ejec.</span><span class="tec-val">${a.h.toFixed(1)} h</span></div>
+        <div class="tec-row"><span class="tec-lbl">Vac./Adm.</span><span class="tec-val">${a.v>0?`${vacIcon()} ${a.v} h`:'—'}</span></div>
+        <div class="tec-row"><span class="tec-lbl">H. faltantes</span><span class="tec-val" style="color:${a.falt>0?'#dc2626':'#16a34a'}">${a.falt>0?'+':''}${a.falt.toFixed(1)} h</span></div>
+        <div class="tec-row"><span class="tec-lbl">Feedbacks</span><span class="tec-val">${a.d} rep.</span></div>
+        <div class="tec-row"><span class="tec-lbl">Estado</span>${bx(a.adjPct)}</div>
+        <div class="tec-pbar"><div class="tec-pfill" style="width:${Math.min(100,a.adjPct)}%;background:${sc(a.adjPct)}"></div></div>
+        <div class="tec-pct-lbl" style="color:${sc(a.adjPct)}">${a.adjPct.toFixed(1)}%${a.v>0?` <span style="font-size:8px;opacity:.7">(ejec.+vac.)</span>`:''}</div>`;
+    }
+
+    // Badges row
+    const badgesHtml=
+      (t.start>0?`<span class="inc-badge">Inc. Feb</span>`:'') +
+      (vacMons.length>0?`<span class="vac-badge">${vacIcon()} vac./adm.</span>`:'');
+
+    return`<div class="tec-card${activeTec===t.name?' active-tec':''}" data-tec="${t.name}">
+      <div class="tec-bar" style="background:${color}"></div>
+      <div class="tec-head">
+        <div class="tec-name" style="color:${color}">${t.name} <span class="code-tag">${t.code}</span></div>
+        <div class="tec-badges">${badgesHtml}</div>
+      </div>
+      ${cardContent}
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('.tec-card').forEach(c=>{
+    c.addEventListener('click',()=>{
+      openModal(c.dataset.tec);
+    });
+  });
+}
+
+// ── Table ───────────────────────────────────────────────────────────────
+function renderTable(){
+  const tecs=getActiveTecs();
+  const isAll=activeMon==='all';
+  const mesLbl=isAll?'Enero – Abril':MESES[parseInt(activeMon)];
+  document.getElementById('tbl-sec-lbl').textContent=`Tabla consolidada · ${mesLbl}`;
+  const head=document.getElementById('tbl-head');
+  const body=document.getElementById('tbl-body');
+  const foot=document.getElementById('tbl-foot');
+
+  // VAC icon helper for cell
+  function vi(v){return v>0?` <span class="vac-badge">${vacIcon()} ${v}h</span>`:''}
+  function naCell(){return`<td colspan="1" style="color:var(--dim);text-align:center">—</td>`}
+
+  if(isAll){
+    head.innerHTML=`<tr>
+      <th rowspan="2" style="vertical-align:bottom">Técnico</th>
+      <th colspan="5" class="gb" style="text-align:center">Horas ejecutadas</th><th class="gb">Total</th>
+      <th colspan="5" class="gg" style="text-align:center">% Cumplimiento</th><th class="gg">Prom</th>
+      <th colspan="5" class="gp" style="text-align:center">Horas faltantes</th><th class="gp">Acum.</th>
+      <th colspan="5" class="ga" style="text-align:center">Feedbacks</th><th class="ga">Total</th>
+      <th colspan="5" class="gt" style="text-align:center">Vac./Adm. (h)</th>
+    </tr><tr>
+      <th class="gb">Ene</th><th class="gb">Feb</th><th class="gb">Mar</th><th class="gb">Abr</th><th class="gb">May</th><th class="gb">acum.</th>
+      <th class="gg">Ene</th><th class="gg">Feb</th><th class="gg">Mar</th><th class="gg">Abr</th><th class="gg">May</th><th class="gg">prom</th>
+      <th class="gp">Ene</th><th class="gp">Feb</th><th class="gp">Mar</th><th class="gp">Abr</th><th class="gp">May</th><th class="gp">acum.</th>
+      <th class="ga">Ene</th><th class="ga">Feb</th><th class="ga">Mar</th><th class="ga">Abr</th><th class="ga">May</th><th class="ga">total</th>
+      <th class="gt">Ene</th><th class="gt">Feb</th><th class="gt">Mar</th><th class="gt">Abr</th><th class="gt">May</th>
+    </tr>`;
+
+    // only sum active months for team totals
+    const teamH=[0,0,0,0,0],teamD=[0,0,0,0,0],teamF=[0,0,0,0,0],teamP=[0,0,0,0,0],teamV=[0,0,0,0,0];
+    let teamCntP=[0,0,0,0,0];
+
+    body.innerHTML=tecs.map(t=>{
+      const ti=DATA.indexOf(t);
+      const hl=activeTec===t.name?' class="tec-hi"':'';
+      // build per-month cells
+      const hCells=MESES.map((_,i)=>{
+        if(i<t.start) return`<td class="na-badge" style="text-align:center;color:var(--dim)">N/A</td>`;
+        teamH[i]+=t.months[i].h;
+        const p=t.months[i].h/META*100;
+        const adj=(t.months[i].h+t.vac[i])/META*100; // adjusted for vacation → drives color
+        return`<td style="color:${sc(adj)};background:${sb(adj)};font-weight:600">${t.months[i].h.toFixed(1)}</td>`;
+      }).join('');
+      const activeH=t.months.filter((_,i)=>i>=t.start).map(m=>m.h);
+      const totH=activeH.reduce((a,b)=>a+b,0);
+
+      const pCells=MESES.map((_,i)=>{
+        if(i<t.start) return`<td style="text-align:center;color:var(--dim)">N/A</td>`;
+        const adj=(t.months[i].h+t.vac[i])/META*100; // (ejec+vac)/META
+        teamP[i]+=adj; teamCntP[i]++;
+        return`<td>${mbar(adj,sc(adj))}</td>`;
+      }).join('');
+      const activeAdj=t.months.filter((_,i)=>i>=t.start).map((_,ii)=>{const i=ii+t.start;return(t.months[i].h+t.vac[i])/META*100;});
+      const avgP=activeAdj.reduce((a,b)=>a+b,0)/activeAdj.length;
+
+      const fCells=MESES.map((_,i)=>{
+        if(i<t.start) return`<td style="text-align:center;color:var(--dim)">N/A</td>`;
+        const f=META-t.months[i].h-t.vac[i];
+        teamF[i]+=Math.max(0,f);
+        return`<td>${faltBx(f)}</td>`;
+      }).join('');
+      const totF=MESES.reduce((acc,_,i)=>i>=t.start?acc+(META-t.months[i].h-t.vac[i]):acc,0);
+
+      const dCells=MESES.map((_,i)=>{
+        if(i<t.start) return`<td style="text-align:center;color:var(--dim)">N/A</td>`;
+        teamD[i]+=t.months[i].d;
+        return`<td>${t.months[i].d}</td>`;
+      }).join('');
+      const totD=t.months.filter((_,i)=>i>=t.start).reduce((a,m)=>a+m.d,0);
+
+      const vCells=MESES.map((_,i)=>{
+        if(i<t.start) return`<td style="text-align:center;color:var(--dim)">N/A</td>`;
+        teamV[i]+=t.vac[i];
+        return`<td>${t.vac[i]>0?`<span class="vac-badge">${vacIcon()} ${t.vac[i]}</span>`:'-'}</td>`;
+      }).join('');
+
+      return`<tr${hl} style="border-left:3px solid ${TCOLORS[ti]}">
+        <td>${t.name} <span class="code-tag">${t.code}</span>${t.start>0?` <span class="inc-badge">Inc. Feb</span>`:''}</td>
+        ${hCells}<td style="color:var(--jh-red);font-weight:700">${totH.toFixed(1)}</td>
+        ${pCells}<td style="color:#15803d;font-weight:700">${avgP.toFixed(0)}%</td>
+        ${fCells}<td style="font-weight:700">${totF.toFixed(1)}</td>
+        ${dCells}<td style="color:#b45309;font-weight:700">${totD}</td>
+        ${vCells}
+      </tr>`;
+    }).join('');
+
+    foot.innerHTML=`<tr>
+      <td>Total / Prom.</td>
+      ${[0,1,2,3,4].map(i=>`<td>${teamH[i].toFixed(1)}</td>`).join('')}<td>${teamH.reduce((a,b)=>a+b,0).toFixed(1)}</td>
+      ${[0,1,2,3,4].map(i=>`<td>${teamCntP[i]?((teamP[i]/teamCntP[i]).toFixed(0)+'%'):'—'}</td>`).join('')}<td>${(teamP.reduce((a,b)=>a+b,0)/teamCntP.reduce((a,b)=>a+b,0)).toFixed(0)}%</td>
+      ${[0,1,2,3,4].map(i=>`<td>${teamF[i].toFixed(1)}</td>`).join('')}<td>${teamF.reduce((a,b)=>a+b,0).toFixed(1)}</td>
+      ${[0,1,2,3,4].map(i=>`<td>${teamD[i]}</td>`).join('')}<td>${teamD.reduce((a,b)=>a+b,0)}</td>
+      ${[0,1,2,3,4].map(i=>`<td>${teamV[i]>0?teamV[i]:'-'}</td>`).join('')}
+    </tr>`;
+
+  } else {
+    const mi=parseInt(activeMon);
+    head.innerHTML=`<tr>
+      <th style="text-align:left;padding-left:12px">Técnico</th>
+      <th class="gb">Horas ejec.</th><th class="gg">% Cumpl.</th>
+      <th class="gp">H. Faltantes</th><th class="ga">Feedbacks</th>
+      <th class="gt">Vac./Adm.</th><th>Estado</th>
+    </tr>`;
+    let totH=0,totD=0,totF=0,allP=[],n=0;
+    body.innerHTML=tecs.map(t=>{
+      const ti=DATA.indexOf(t);
+      const hl=activeTec===t.name?' class="tec-hi"':'';
+      if(mi<t.start){
+        return`<tr${hl} style="border-left:3px solid ${TCOLORS[ti]}">
+          <td>${t.name} <span class="code-tag">${t.code}</span> <span class="inc-badge">Inc. Feb</span></td>
+          <td colspan="6" style="text-align:center;color:var(--dim);font-family:var(--sans)">No activo en ${MESES[mi]}</td>
+        </tr>`;
+      }
+      const h=t.months[mi].h;const d=t.months[mi].d;const v=t.vac[mi];
+      const f=META-h-v;const adj=(h+v)/META*100;
+      totH+=h;totD+=d;totF+=Math.max(0,f);allP.push(adj);n++;
+      return`<tr${hl} style="border-left:3px solid ${TCOLORS[ti]}">
+        <td>${t.name} <span class="code-tag">${t.code}</span>${v>0?` <span class="vac-badge">${vacIcon()} vac./adm.</span>`:''}</td>
+        <td style="color:${sc(adj)};background:${sb(adj)};font-weight:700">${h.toFixed(1)} h</td>
+        <td>${mbar(p,sc(adj))}</td>
+        <td>${faltBx(f)}</td>
+        <td style="color:#b45309">${d}</td>
+        <td>${v>0?`<span class="vac-badge">${vacIcon()} ${v}h</span>`:'—'}</td>
+        <td>${bx(adj)}</td>
+      </tr>`;
+    }).join('');
+    const avgP=n?allP.reduce((a,b)=>a+b,0)/n:0;
+    foot.innerHTML=`<tr>
+      <td>Total / Prom.</td>
+      <td>${totH.toFixed(1)} h</td><td>${avgP.toFixed(0)}%</td>
+      <td>${totF.toFixed(1)}</td><td>${totD}</td><td>—</td><td>—</td>
+    </tr>`;
+  }
+}
+
+// ── Master render ───────────────────────────────────────────────────────
+function render(){
+  renderKPIs();
+  updateCh1();
+  updateCh3();
+  updateCh4();
+  renderRanking();
+  renderTecCards();
+  renderTable();
+  updateCh2Highlight();
+}
+
+initCh2();
+render();
+</script>
+
+
+<style>
+.bth{background:#E30613;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;text-align:left;white-space:nowrap;user-select:none}
+.sort-th{cursor:pointer;transition:opacity .15s}.sort-th:hover{opacity:.85}
+#bd-tbody tr{border-bottom:1px solid #F0F0F0;transition:background .1s}
+#bd-tbody tr:nth-child(even){background:#FAFAFA}
+#bd-tbody tr:hover{background:#FFF8E0}
+#bd-tbody td{padding:7px 10px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4A4A4A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+#bd-tbody td:first-child{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:11px;color:#1A1A1A;max-width:150px}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
